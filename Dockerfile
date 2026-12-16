@@ -4,6 +4,8 @@ WORKDIR /usr/src/app
 
 COPY . .
 
+# the base image may ship the old "pyrogram"; Pyrofork replaces it (same import name)
+RUN pip3 uninstall -y pyrogram || true
 RUN pip3 install -r requirements.txt
 
 # Sync container clock with real time before starting the bot.

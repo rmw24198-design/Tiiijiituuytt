@@ -16,7 +16,8 @@ pyaes
 pyasn1
 pyasn1-modules
 pyparsing
-Pyrogram
+# Pyrofork (Pyrogram fork): needed for Premium emoji + coloured buttons
+pyrofork
 PySocks
 requests
 requests-oauthlib
