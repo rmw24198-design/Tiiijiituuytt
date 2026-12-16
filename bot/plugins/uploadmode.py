@@ -1,5 +1,6 @@
 import logging
 
+from ..premium_emoji import btn
 from pyrogram import filters as Filters
 from pyrogram.types import (
     InlineKeyboardMarkup,
@@ -39,7 +40,7 @@ def _buttons(current: str) -> InlineKeyboardMarkup:
         label = _MODES[mode][0]
         if mode == current:
             label += " ✅"
-        rows.append([InlineKeyboardButton(label, callback_data=f"um+{mode}")])
+        rows.append([btn(label, f"um+{mode}", style="success" if mode == current else "primary")])
     return InlineKeyboardMarkup(rows)
 
 

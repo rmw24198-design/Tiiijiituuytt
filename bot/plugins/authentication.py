@@ -4,6 +4,8 @@ import logging
 import requests
 from pyrogram import filters as Filters
 from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton, Message
+from ..compat import typing, NO_PARSE
+from ..premium_emoji import url_btn
 
 from ..youtube import GoogleAuth
 from ..config import Config
@@ -27,13 +29,13 @@ url = auth.GetAuthUrl()
     & Filters.command("login")
 )
 async def _login(c: UtubeBot, m: Message):
-    await m.reply_chat_action("typing")
+    await typing(m)
     await m.reply_text(
         text=tr.LOGIN_MSG,
         reply_markup=InlineKeyboardMarkup(
             [
-                [InlineKeyboardButton(text="🔗Connect YouTube Account", url=url)],
-                [InlineKeyboardButton(text="How to Login?? Watch⌚", url=Config.LOGIN_GUIDE_URL)],
+                [url_btn("🔗 Connect YouTube Account", url, "success")],
+                [url_btn("How to Login?? Watch ⌚", Config.LOGIN_GUIDE_URL, "primary")],
             ]
         ),
     )
@@ -74,7 +76,7 @@ async def _auth(c: UtubeBot, m: Message) -> None:
 
         log.debug(f"Authentication success for {m.from_user.id}")
 
-        msg2 = await msg.reply_text(cred_data, parse_mode=None)
+        msg2 = await msg.reply_text(cred_data, parse_mode=NO_PARSE)
         await msg2.reply_text(
             "This is your authorisation data! Save this for later use. Reply /save_auth_data to the authorisation "
             "data to re authorise later.",

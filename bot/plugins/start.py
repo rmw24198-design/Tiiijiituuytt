@@ -7,6 +7,7 @@ from ..translations import Messages as tr
 from ..config import Config
 from ..auth_store import auth_filter
 from ..utubebot import UtubeBot
+from ..compat import typing
 
 
 @UtubeBot.on_message(
@@ -16,7 +17,7 @@ from ..utubebot import UtubeBot
     & auth_filter
 )
 async def _start(c: UtubeBot, m: Message):
-    await m.reply_chat_action("typing")
+    await typing(m)
     await m.reply_photo(
         photo=random.choice(tr.IMAGE_LIST),
         caption=tr.START_MSG.format(m.from_user.first_name),

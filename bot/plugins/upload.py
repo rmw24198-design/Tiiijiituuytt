@@ -10,6 +10,9 @@ from typing import Tuple, Union
 from pyrogram import StopTransmission
 from pyrogram import filters as Filters
 from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton, Message
+from ..premium_emoji import btn
+from ..premium_ui import free_buttons
+from ..compat import MARKDOWN
 
 from ..translations import Messages as tr
 from ..helpers.downloader import Downloader
@@ -61,12 +64,7 @@ async def _upload(c: UtubeBot, m: Message):
         if not allowed:
             await m.reply_text(
                 free_limit_text(next_at),
-                reply_markup=InlineKeyboardMarkup(
-                    [
-                        [InlineKeyboardButton("💎 View Premium Plans", callback_data="premium_plans_btn")],
-                        [InlineKeyboardButton("📞 Contact Admin", url=Config.ADMIN_CONTACT_URL)],
-                    ]
-                ),
+                reply_markup=free_buttons(),
                 quote=True,
             )
             return
@@ -90,7 +88,7 @@ async def _upload(c: UtubeBot, m: Message):
         if not status:
             c.counter -= 1
             c.counter = max(0, c.counter)
-            await snt.edit_text(text=file, parse_mode="markdown")
+            await snt.edit_text(text=file, parse_mode=MARKDOWN)
             return
         downloaded = file
 
@@ -118,7 +116,7 @@ async def _upload(c: UtubeBot, m: Message):
                     f"\n\nFree plan: next upload available after "
                     f"{Config.FREE_UPLOAD_WINDOW_HOURS} hours. Get /premium for unlimited uploads."
                 )
-        await snt.edit_text(text=link, parse_mode="markdown")
+        await snt.edit_text(text=link, parse_mode=MARKDOWN)
     finally:
         if is_free and not success:
             try:
@@ -194,7 +192,7 @@ async def progress(
             await snt.edit_text(
                 text=text,
                 reply_markup=InlineKeyboardMarkup(
-                    [[InlineKeyboardButton("Cancel!🚫", f"cncl+{download_id}")]]
+                    [[btn("Cancel!🚫", f"cncl+{download_id}", style="danger")]]
                 ),
             )
 

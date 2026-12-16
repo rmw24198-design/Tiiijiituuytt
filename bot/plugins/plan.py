@@ -1,11 +1,13 @@
 import logging
 
 from pyrogram import filters as Filters
-from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton, Message, CallbackQuery
+from pyrogram.types import InlineKeyboardMarkup, Message, CallbackQuery
 
 from ..config import Config
 from ..plan_utils import myplan_text, premium_text, plan_info
 from ..utubebot import UtubeBot
+from ..premium_emoji import btn, url_btn
+from ..premium_ui import premium_markup, buy_button
 
 
 log = logging.getLogger(__name__)
@@ -15,20 +17,17 @@ def plan_buttons(user_id: int):
     kind = plan_info(user_id)[0]
     rows = []
     if kind == "free":
-        rows.append([InlineKeyboardButton("💎 View Premium Plans", callback_data="premium_plans_btn")])
-        rows.append([InlineKeyboardButton("📞 Contact Admin", url=Config.ADMIN_CONTACT_URL)])
+        rows.append([buy_button()])   # Buy Premium Subscription -> payment bot (TG to YT cart)
+        rows.append([btn("💎 View Premium Plans", "premium_plans_btn", style="primary")])
+        rows.append([url_btn("📞 Contact Admin", Config.ADMIN_CONTACT_URL, "success")])
     else:
-        rows.append([InlineKeyboardButton("💎 Premium Plans", callback_data="premium_plans_btn")])
+        rows.append([btn("💎 Premium Plans", "premium_plans_btn", style="primary")])
     return InlineKeyboardMarkup(rows)
 
 
 def premium_buttons():
-    return InlineKeyboardMarkup(
-        [
-            [InlineKeyboardButton("💳 Buy Premium Now", url=Config.ADMIN_CONTACT_URL)],
-            [InlineKeyboardButton("⬅️ Back to My Plan", callback_data="myplan_back_btn")],
-        ]
-    )
+    # Buy Premium Subscription / Back to My Plan / Contact BusinessID
+    return premium_markup("⬅️ Back to My Plan", "myplan_back_btn")
 
 
 # group=-1: runs for EVERY user (free or premium) before the free-user catch-all handler
