@@ -1,12 +1,13 @@
-FROM harshpreets63/random:simple
+# Python 3.11: Pyrofork (needed for Premium emoji + coloured buttons) does NOT run on the old
+# Python 3.8 of the previous base image (TypeError: 'type' object is not subscriptable).
+FROM python:3.11-slim
 
 WORKDIR /usr/src/app
 
 COPY . .
 
-# the base image may ship the old "pyrogram"; Pyrofork replaces it (same import name)
-RUN pip3 uninstall -y pyrogram || true
-RUN pip3 install -r requirements.txt
+RUN pip3 install --no-cache-dir --upgrade pip \
+ && pip3 install --no-cache-dir -r requirements.txt
 
 # Sync container clock with real time before starting the bot.
 # Fixes: pyrogram.errors.BadMsgNotification: [16] The msg_id is too low,
