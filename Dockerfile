@@ -1,6 +1,6 @@
 # Python 3.11: Pyrofork (needed for Premium emoji + coloured buttons) does NOT run on the old
 # Python 3.8 of the previous base image (TypeError: 'type' object is not subscriptable).
-FROM python:3.11-slim
+FROM python:3.11-slim-bookworm
 
 WORKDIR /usr/src/app
 
