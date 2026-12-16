@@ -1,12 +1,17 @@
 from pyrogram import Client
 
 from .config import Config
+from . import premium_emoji
+from .compat import session_kwarg
+
+# Premium (custom) emoji + coloured buttons (needs Pyrofork; harmless on old Pyrogram)
+premium_emoji.install()
 
 
 class UtubeBot(Client):
     def __init__(self):
         super().__init__(
-            session_name=Config.SESSION_NAME,
+            **{session_kwarg(): Config.SESSION_NAME},
             bot_token=Config.BOT_TOKEN,
             api_id=Config.API_ID,
             api_hash=Config.API_HASH,

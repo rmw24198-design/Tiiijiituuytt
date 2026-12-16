@@ -14,9 +14,9 @@ class Messages:
     ]
 
     START_MSG = (
-        "**__Hi there {}.\n\nI'm Advanced Youtube Uploader Bot. Made with ❤️ by @SmartBoy_ApnaMS. You can use me to upload any telegram video to youtube once you authorise me.__**"
-        "\n\n**__You can know more from /help.__**"
-        "\n**__Or use /login to get started.__**"
+        "**__Hi there {}.\n\nI'm Advanced Youtube Uploader Bot. Made with ❤️ by @SmartBoy_ApnaMS. You can use me to upload any telegram video to youtube once you authorise me 🚀__**"
+        "\n\n**__You can know more from /help 📚__**"
+        "\n**__Or use /login to get started ✨__**"
     )
 
     HELP_MSG = [
@@ -70,13 +70,13 @@ class Messages:
 
     DAILY_QOUTA_REACHED = "Looks like you are trying to upload more than 15 videos today! By default youtube only allows about 15 uploads daily, so this request might fail!!"
 
-    PROCESSING = "Processing.....🤭"
+    PROCESSING = "Processing..... ⏳"
 
     NOT_AUTHENTICATED_MSG = "You have not authenticated me to upload video to any account. see /help to authenticate"
 
     NO_AUTH_CODE_MSG = "There is no code. Please provide some code"
 
-    AUTH_SUCCESS_MSG = "Congrats, you have successfully authenticated me to upload to Youtube.\nHappy uploading!"
+    AUTH_SUCCESS_MSG = "🎉 Congrats, you have successfully authenticated me to upload to Youtube.\nHappy uploading 🚀"
 
     AUTH_CANCELLED_MSG = "Google authorization was cancelled. Send /login whenever you want to connect again."
 

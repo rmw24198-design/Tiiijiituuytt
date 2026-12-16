@@ -78,6 +78,13 @@ class Config:
     # Where users contact the owner to buy Premium
     ADMIN_CONTACT_URL = os.environ.get("ADMIN_CONTACT_URL", "https://t.me/SmartBoy_ApnaMS")
 
+    # Premium purchase: Nawaab Premium Bot (payment bot). "tgtoyt" opens the TG to YT cart directly.
+    BOT_PUBLIC_USERNAME = os.environ.get("BOT_PUBLIC_USERNAME", "TGtoYT_UploaderBot").lstrip("@")
+    PREMIUM_BOT_USERNAME = os.environ.get("PREMIUM_BOT_USERNAME", "Nawaab_PremiumBot").lstrip("@")
+    PREMIUM_BOT_START = os.environ.get("PREMIUM_BOT_START", "tgtoyt")
+    BUY_PREMIUM_URL = f"https://t.me/{PREMIUM_BOT_USERNAME}?start={PREMIUM_BOT_START}"
+    BUSINESS_ID_URL = os.environ.get("BUSINESS_ID_URL", "https://t.me/Nawaab_BusinessID")
+
     # "How to Login??" button on /login
     LOGIN_GUIDE_URL = os.environ.get("LOGIN_GUIDE_URL", "https://t.me/TeamNawaab/24")
 

@@ -49,16 +49,16 @@ def mention(user) -> str:
 
 
 PREMIUM_BENEFITS = (
-    "<b>Why Go Premium?</b>\n"
+    "<b>Why Go Premium? ✨</b>\n"
     "• ♾️ Unlimited uploads (Free plan: 1 video / 24 hours)\n"
-    "• 🔑 Upload to your own YouTube account\n"
+    "• Upload to your own YouTube account 🔑\n"
     "• ⚡ Fast download and upload\n"
-    "• 🔗 YouTube link sent right after the upload\n"
+    "• YouTube link sent right after the upload 🔗\n"
     "• 👑 Premium badge"
 )
 
 PREMIUM_PRICING = (
-    "<b>💲 Pricing:</b>\n"
+    "<b>Pricing 💳:</b>\n"
     "• <b>1 Week Plan:</b> ₹50 / $0.5\n"
     "• <b>1 Month Plan:</b> ₹150/ $1.5 (Save 25%)\n"
     "• <b>3 Month Plan:</b> ₹300 / $3 (save 50%)"
@@ -70,8 +70,10 @@ def premium_text() -> str:
         "<b>💎 Premium Plans</b>\n\n"
         f"{PREMIUM_BENEFITS}\n\n"
         f"{PREMIUM_PRICING}\n\n"
-        "<i>Tap the button below to buy. After payment send the screenshot to the "
-        "owner for instant activation.</i>"
+        "<b>Tap on Buy Premium Subscription and you will be redirected to our payment bot "
+        f"@{Config.PREMIUM_BOT_USERNAME} — the TG to YT Uploader Bot is auto selected there. "
+        "Now choose your plan, make the payment and send the screenshot, and your premium "
+        "subscription will be activated automatically & instantly.</b>"
     )
 
 
@@ -81,12 +83,12 @@ def free_start_caption(user) -> str:
         "<b>I'm Advanced YouTube Uploader Bot.</b>\n"
         "<b>👤 Your Plan: Free</b>\n"
         "🎁 Free plan: <b>1 video upload every 24 hours</b>. Get Premium for unlimited uploads.\n\n"
-        "<b>⚙️ How it works:</b>\n"
+        "<b>How it works ⚙️</b>\n"
         "1️⃣ Send /login, allow access, copy the code and send /authorise code\n"
         "2️⃣ Forward any Telegram video to me\n"
         "3️⃣ Reply /upload (optional title) to that video\n"
         "4️⃣ I download it, upload it and send you the YouTube link\n\n"
-        "🎬 Use /uploadmode to choose Unlisted / Public / Private (default: Unlisted)\n\n"
+        "Use /uploadmode to choose Unlisted / Public / Private (default: Unlisted) 🎬\n\n"
         f"{PREMIUM_PRICING}\n\n"
         "Send /myplan to see your plan, /premium for all the details."
     )
@@ -98,10 +100,10 @@ def free_limit_text(next_at) -> str:
         left = fmt_hm(next_at - datetime.now(timezone.utc))
         when = f"Next upload available in <code>{left}</code> (<code>{fmt_ist(next_at)}</code>).\n\n"
     return (
-        "<b>⏳ Free upload limit reached</b>\n\n"
+        "<b>Free upload limit reached ⏳</b>\n\n"
         "Free plan users can upload <b>1 video every 24 hours</b>.\n"
         f"{when}"
-        "Want unlimited uploads? Send /premium to see the plans."
+        "Want unlimited uploads? Send /premium to see the plans 💎"
     )
 
 
@@ -131,7 +133,7 @@ async def myplan_text(user) -> str:
 
     if kind == "owner":
         body = (
-            "<b>👑 Plan: Owner</b>\n\n"
+            "<b>Plan: Owner 👑</b>\n\n"
             "<b>📅 Validity:</b> <code>Lifetime (Owner)</code>\n\n"
             "<b>🚀 YouTube Uploads:</b> ♾️ Unlimited\n"
         )
@@ -142,9 +144,9 @@ async def myplan_text(user) -> str:
             left = ""
         else:
             end_text = fmt_ist(expiry)
-            left = f"<b>⌛ Time Left:</b> <code>{fmt_left(expiry - datetime.now(timezone.utc))}</code>\n"
+            left = f"<b>Time Left ⌛:</b> <code>{fmt_left(expiry - datetime.now(timezone.utc))}</code>\n"
         body = (
-            "<b>👑 Premium Status: Active</b>\n\n"
+            "<b>Premium Status: Active 👑</b>\n\n"
             f"<b>🟢 Activated From:</b> <code>{start_text}</code>\n"
             f"<b>📅 Valid Till:</b> <code>{end_text}</code>\n"
             f"{left}\n"
@@ -170,5 +172,5 @@ async def myplan_text(user) -> str:
     if kind == "free":
         body += "\n<i>Upgrade to Premium for unlimited uploads! 🚀</i>"
     else:
-        body += "\n<i>Thank you for supporting the bot! 🎉</i>"
+        body += "\n<i>Thank you for supporting the bot 🎉</i>"
     return head + body
